@@ -1,0 +1,76 @@
+syntax = "v1"
+
+import "../base.api"
+
+type (
+	// register request | 注册参数
+	RegisterReq {
+		// User Name | 用户名
+		Username string `json:"username" validate:"required,alphanum,max=20"`
+		// Password | 密码
+		Password string `json:"password" validate:"required,max=30,min=6"`
+		// Captcha ID which store in redis | 验证码编号, 存在redis中
+		CaptchaId string `json:"captchaId" validate:"required,len=20"`
+		// The Captcha which users input | 用户输入的验证码
+		Captcha string `json:"captcha" validate:"required,len=5"`
+		// The user's email address | 用户的邮箱
+		Email string `json:"email" validate:"required,email,max=100"`
+	}
+	// change user's password request | 修改密码请求参数
+	ChangePasswordReq {
+		// User's old password | 用户旧密码
+		OldPassword string `json:"oldPassword" validate:"required,max=30"`
+		// User's new password | 用户新密码
+		NewPassword string `json:"newPassword" validate:"required,max=30"`
+	}
+	// The log in information | 登陆返回的数据信息
+	LoginInfo {
+		// User's UUID | 用户的UUID
+		UserId int64 `json:"userId"`
+		// Token for authorization | 验证身份的token
+		Token string `json:"token"`
+		// Expire timestamp | 过期时间戳
+		Expire uint64 `json:"expire"`
+	}
+	// Login request | 登录参数
+	LoginReq {
+		// User Name | 用户名
+		Username string `json:"username" validate:"required,alphanum,max=20"`
+		// Password | 密码
+		Password string `json:"password" validate:"required,max=30,min=6"`
+		// Captcha ID which store in redis | 验证码编号, 存在redis中
+		CaptchaId string `json:"captchaId"  validate:"required,len=20"`
+		// The Captcha which users input | 用户输入的验证码
+		Captcha string `json:"captcha" validate:"required,len=5"`
+	}
+	// The log in response data | 登录返回数据
+	LoginResp {
+		LoginInfo
+	}
+)
+
+@server (
+	group: user
+	tags:  user
+)
+service Core {
+	// Register | 注册
+	@handler register
+	post /user/register (RegisterReq)
+
+	// Log in | 登录
+	@handler login
+	post /user/login (LoginReq) returns (LoginResp)
+}
+
+@server (
+	group:      user
+	tags:       user
+	middleware: Authority
+)
+service Core {
+	// Change Password | 修改密码
+	@handler changePassword
+	post /user/change_password (ChangePasswordReq)
+}
+

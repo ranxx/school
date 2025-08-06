@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile.api
+    image: api:latest
+    container_name: api
+    restart: always
+    network_mode: "host"
+    volumes:
+      - /.tools/school-api/etc:/app/etc:ro
+  user:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile.user
+    image: user:latest
+    container_name: user
+    restart: always
+    network_mode: "host"
+    volumes:
+      - /.tools/school-user/etc:/app/etc:ro

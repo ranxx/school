@@ -1,0 +1,18 @@
+FROM alpine:3.14
+
+RUN sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories
+
+WORKDIR /app
+
+RUN mkdir etc
+RUN mkdir docs
+
+# 复制构建产物。
+COPY app/user/etc/core.yaml etc/core.yaml
+COPY docs/ docs/
+COPY bin/user starter
+
+RUN chmod +x /app/starter
+
+# 指定默认的启动命令。
+CMD ["/app/starter"]

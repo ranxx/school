@@ -1,0 +1,24 @@
+syntax = "v1"
+
+import "../base.api"
+
+// The information of captcha | 验证码数据
+type CaptchaInfo {
+	ID  string `json:"id"`
+	Img string `json:"img"`
+}
+
+// The response data of captcha | 验证码返回数据
+type CaptchaResp {
+	CaptchaInfo
+}
+
+@server (
+	group: captcha
+)
+service Core {
+	// Get captcha | 获取验证码
+	@handler getCaptcha
+	get /captcha returns (CaptchaResp)
+}
+

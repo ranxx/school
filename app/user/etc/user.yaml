@@ -1,0 +1,19 @@
+Name: user.rpc
+Mode: dev
+ListenOn: 0.0.0.0:8080
+Jwt:
+  AccessSecret: "VN35GMBOR6HY5J6"
+  AccessExpire: 604800
+Rds:
+  host: 121.43.61.217:16279
+  pwd: hmi945yum45
+  db: 1
+Postgres:
+  dsn: postgresql://school:M8TFS4FZ5EcMrSHF@121.43.61.217:5432/school
+# Etcd:
+#   Hosts:
+#     - "121.43.61.217:22379"
+#   Key: /service/user.rpc # 服务发现的key
+#   DialTimeout: 5
+#   NonBlock: true
+# Health: true # 启用健康检查

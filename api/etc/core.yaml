@@ -1,0 +1,22 @@
+Name: Core
+Host: 0.0.0.0
+Port: 8888
+Log:
+  Level: debug
+Auth:
+  AccessSecret: "VN35GMBOR6HY5J6"
+  AccessExpire: 604800
+Redis:
+  host: 121.43.61.217:16279
+  pwd: hmi945yum45
+  db: 1
+Postgres:
+  dsn: postgresql://school:M8TFS4FZ5EcMrSHF@121.43.61.217:5432/school
+UserRpc:
+  # Etcd:
+  #   Hosts:
+  #     - "121.43.61.217:22379"
+  #   Key: /service/user.rpc # 服务发现的key
+  Endpoints:
+    - "127.0.0.1:8080"
+  Timeout: 30000

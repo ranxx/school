@@ -1,0 +1,20 @@
+syntax = "v1"
+
+info (
+	title:   "baee api"
+	desc:    "base api"
+	author:  "axing"
+	email:   "axing.cloud@gmail.com"
+	version: "v1.0"
+)
+
+// The basic response with data | 基础带数据信息
+type Response {
+	// Error code | 错误代码
+	Code int `json:"code"`
+	// Message | 提示信息
+	Msg string `json:"msg"`
+	// Data | 数据
+	Data interface{} `json:"data,omitempty"`
+}
+

@@ -1,0 +1,15 @@
+addr: ":9123"
+jwt:
+    token: "fgthe3wtwvc6e78wnyil43at"
+    expired: 5184000
+docs:
+    host: localhost
+mysql:
+    # dsn: task-server:4tDd54x6znJcGKDQ@tcp(121.43.61.217:3306)/task-server?charset=utf8&parseTime=True&loc=Local
+    dsn: task-server:2DCptChPAknSeSNc@tcp(154.9.235.185:3306)/task-server?charset=utf8&parseTime=True&loc=Local
+redis:
+    host: 154.9.235.185:6379
+    passwd: fra8RGTtM2XF3XQJ
+    db: 12
+static:
+    dir: ./dir

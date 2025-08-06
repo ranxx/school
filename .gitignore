@@ -1,0 +1,8 @@
+*.local.*
+.vscode
+*.exe
+data/*
+*bin*
+.data
+test
+logs

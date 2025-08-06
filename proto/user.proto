@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package pb;
+option go_package = "./pb";
+import "types.proto";
+
+message UserRegisterReq {
+  User Item = 1;
+}
+
+message UserRegisterResp {
+  string id = 1;
+  string msg = 2;
+}
+
+message UserLoginReq {
+  string user_name = 1;
+  string pwd = 2;
+}
+
+message UserLoginResp {
+  string token = 1;
+  User Item = 2;
+}
+
+// User management
+service UserService {
+  // Register a new user 
+  rpc Register(UserRegisterReq) returns (UserRegisterResp);
+  // Login 
+  rpc Login(UserLoginReq) returns (UserLoginResp);
+}
